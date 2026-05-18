@@ -23,7 +23,7 @@
             };
         }
 
-        // ধীর গতির ফাংশন (ফ্যাক্টরিয়াল)
+        
         function slowFactorial(n) {
             if (n <= 1) return 1;
             return n * slowFactorial(n - 1);
@@ -36,7 +36,7 @@
         output += "Second call memoizedFactorial(5): " + memoizedFactorial(5) + "\n";
         output += "New call memoizedFactorial(6): " + memoizedFactorial(6);
 
-        // কনসোলেও দেখাবে, HTML-এ প্রিন্ট করতে চাইলে
+
         console.log(output);
         document.getElementById("result").innerText = output;
     </script>
