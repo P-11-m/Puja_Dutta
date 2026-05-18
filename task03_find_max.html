@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 3 - Find Largest Number</title>
+</head>
+<body>
+    <h2>Task 3: Find Largest Number</h2>
+    <p>Array: [1, 5, 8, 3]</p>
+    <p>Largest number: <span id="result"></span></p>
+
+    <script>
+        function findMax(arr) {
+            return Math.max(...arr);
+        }
+        document.getElementById("result").innerHTML = findMax([1, 5, 8, 3]);
+    </script>
+</body>
+</html>

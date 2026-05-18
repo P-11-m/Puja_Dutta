@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 9 - Memoized Function</title>
+</head>
+<body>
+    <h2>Task 9: Memoized Function Decorator</h2>
+
+    <pre id="result"></pre>
+
+    <script>
+        function memoize(fn) {
+            const cache = {};
+            return function(...args) {
+                const key = JSON.stringify(args);
+                if (cache[key] === undefined) {
+                    console.log("Calculating...");
+                    cache[key] = fn(...args);
+                } else {
+                    console.log("Returning from cache");
+                }
+                return cache[key];
+            };
+        }
+
+        // ধীর গতির ফাংশন (ফ্যাক্টরিয়াল)
+        function slowFactorial(n) {
+            if (n <= 1) return 1;
+            return n * slowFactorial(n - 1);
+        }
+
+        const memoizedFactorial = memoize(slowFactorial);
+
+        let output = "";
+        output += "First call memoizedFactorial(5): " + memoizedFactorial(5) + "\n";
+        output += "Second call memoizedFactorial(5): " + memoizedFactorial(5) + "\n";
+        output += "New call memoizedFactorial(6): " + memoizedFactorial(6);
+
+        // কনসোলেও দেখাবে, HTML-এ প্রিন্ট করতে চাইলে
+        console.log(output);
+        document.getElementById("result").innerText = output;
+    </script>
+</body>
+</html>

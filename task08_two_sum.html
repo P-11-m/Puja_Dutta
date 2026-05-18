@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 8 - Two Sum</title>
+</head>
+<body>
+    <h2>Task 8: Two Sum Algorithm</h2>
+    <p>Array: [2, 7, 11, 15], Target: 17</p>
+    <p>Indices of the pair: <span id="result"></span></p>
+
+    <script>
+        function twoSum(nums, target) {
+            const map = new Map();
+            for (let i = 0; i < nums.length; i++) {
+                const complement = target - nums[i];
+                if (map.has(complement)) return [map.get(complement), i];
+                map.set(nums[i], i);
+            }
+            return [];
+        }
+        const result = twoSum([2, 7, 11, 15], 17);
+        document.getElementById("result").innerHTML = JSON.stringify(result);
+    </script>
+</body>
+</html>

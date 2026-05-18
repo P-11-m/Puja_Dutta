@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 10 - Fetch with Timeout</title>
+</head>
+<body>
+    <h2>Task 10: Asynchronous Fetch Timeout Wrapper</h2>
+    
+    <button onclick="testFetch()">Fetch with Timeout (2s)</button>
+    <pre id="result">Result will appear here...</pre>
+
+    <script>
+        async function fetchWithTimeout(url, ms) {
+            const controller = new AbortController();
+            const timeoutPromise = new Promise((_, reject) => {
+                setTimeout(() => {
+                    controller.abort();
+                    reject(new Error("Request Timed Out"));
+                }, ms);
+            });
+            const fetchPromise = fetch(url, { signal: controller.signal });
+            return Promise.race([fetchPromise, timeoutPromise]);
+        }
+
+        async function testFetch() {
+            const resultDiv = document.getElementById("result");
+            resultDiv.innerText = "Loading...";
+            try {
+                const response = await fetchWithTimeout('https://jsonplaceholder.typicode.com/posts/1', 2000);
+                const data = await response.json();
+                resultDiv.innerText = "Success:\n" + JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultDiv.innerText = "Error: " + error.message;
+            }
+        }
+    </script>
+</body>
+</html>

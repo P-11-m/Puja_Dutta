@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 6 - Palindrome Checker</title>
+</head>
+<body>
+    <h2>Task 6: Check for Palindrome</h2>
+    <p>Word: "racecar"</p>
+    <p>Is palindrome? <span id="result"></span></p>
+
+    <script>
+        function isPalindrome(str) {
+            const cleaned = str.toLowerCase().replace(/[^a-z0-9]/g, '');
+            return cleaned === cleaned.split('').reverse().join('');
+        }
+        document.getElementById("result").innerHTML = isPalindrome("racecar");
+    </script>
+</body>
+</html>

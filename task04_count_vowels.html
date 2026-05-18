@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 4 - Count Vowels</title>
+</head>
+<body>
+    <h2>Task 4: Count Vowels</h2>
+    <p>String: "Puja Dutta"</p>
+    <p>Number of vowels: <span id="result"></span></p>
+
+    <script>
+        function countVowels(str) {
+            const matches = str.toLowerCase().match(/[aeiou]/g);
+            return matches ? matches.length : 0;
+        }
+        document.getElementById("result").innerHTML = countVowels("javascript");
+    </script>
+</body>
+</html>
